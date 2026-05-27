@@ -15,6 +15,7 @@ class Note(BaseModel):
     content: Mapped[str] = mapped_column(String(10000), nullable=False)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     user_id: Mapped[UUID] = mapped_column(ForeignKey("user.id"), nullable=False)
+    version: Mapped[int] = mapped_column(nullable=False, default=1)
 
     # Relationships
     user: Mapped["User"] = relationship("User", back_populates="notes")  # type: ignore

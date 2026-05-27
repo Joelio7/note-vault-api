@@ -12,6 +12,7 @@ class NoteResponse(BaseModel):
     id: UUID
     title: str
     content: str
+    version: int
     created_at: datetime
     updated_at: datetime
 
