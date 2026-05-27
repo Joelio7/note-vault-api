@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 
 from database import init_db
 from error.exceptions import Forbidden, InvalidInput, NotFound
+from routers.auth.api import router as auth_router
 from routers.note.api import router as note_router
 
 
@@ -39,4 +40,5 @@ async def forbidden_handler(request: Request, exc: Forbidden) -> JSONResponse:
     return JSONResponse(status_code=403, content={"detail": exc.message})
 
 
-app.include_router(note_router, prefix="/notes", tags=["notes"])
+app.include_router(auth_router, prefix="/api/v1/auth", tags=["auth"])
+app.include_router(note_router, prefix="/api/v1/notes", tags=["notes"])
