@@ -14,7 +14,7 @@ A REST API for creating, viewing, updating, and deleting personal notes, with JW
 
 **python-jose** — JWT encode/decode. Tokens are signed HS256 and include `exp` to prevent indefinite validity.
 
-**passlib/bcrypt** — Industry-standard password hashing. Plain-text passwords are never stored or logged.
+**bcrypt** — Industry-standard password hashing. Plain-text passwords are never stored or logged.
 
 **Pydantic v2** — Request validation and response serialization. Invalid payloads are rejected before reaching service logic.
 
@@ -24,11 +24,18 @@ A REST API for creating, viewing, updating, and deleting personal notes, with JW
 
 ---
 
+## Prerequisites
+
+- **Python 3.12+** (3.12, 3.13, or 3.14)
+- No other external dependencies required (SQLite is bundled with Python)
+
+---
+
 ## How to Run
 
 ```bash
 # 1. Create and activate a virtual environment
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 
 # 2. Install dependencies
