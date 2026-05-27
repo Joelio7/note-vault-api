@@ -6,7 +6,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from models.user import User
 from services.note.services import create_note
 from services.note.types import CreateNoteArgs
-from tests.common.repository import create_test_note
 
 
 class TestCreateNote:
@@ -22,10 +21,18 @@ class TestCreateNote:
         ],
     )
     async def test_creates_note_successfully(
-        self, content: str, title: str | None, db_session: AsyncSession, test_user: User
+        self,
+        content: str,
+        title: str,
+        db_session: AsyncSession,
+        test_user: User,
     ) -> None:
         note = await create_note(
-            args=CreateNoteArgs(content=content, title=title, user=test_user),
+            args=CreateNoteArgs(
+                content=content,
+                title=title,
+                user=test_user,
+            ),
             session=db_session,
         )
         assert note.id is not None
