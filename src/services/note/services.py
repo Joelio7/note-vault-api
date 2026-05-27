@@ -6,33 +6,13 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from db import get_one_or_throw
-from error.exceptions.invalid_input import InvalidInput
 from models.note import Note
 
 from .types import CreateNoteArgs
 
 
-async def validate_content_not_empty(content: str) -> None:
-    """Validates that note content is not blank or whitespace-only."""
-    if len(content.strip()) == 0:
-        raise InvalidInput("Note content cannot be empty")
-
-
-async def validate_content_length(content: str) -> None:
-    """Validates that note content does not exceed the maximum allowed length."""
-    if len(content) > 10000:
-        raise InvalidInput("Note content cannot exceed 10,000 characters")
-
-
-async def validate_create_note(args: CreateNoteArgs) -> None:
-    """Runs all validation checks before creating a note."""
-    await validate_content_not_empty(content=args.content)
-    await validate_content_length(content=args.content)
-
-
 async def create_note(args: CreateNoteArgs, session: AsyncSession) -> Note:
     """Creates and persists a new note in the vault."""
-    await validate_create_note(args=args)
     note = Note(
         content=args.content,
         title=args.title,

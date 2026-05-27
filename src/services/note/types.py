@@ -8,4 +8,4 @@ class CreateNoteArgs:
     """Arguments for creating a note."""
 
     content: str
-    title: str | None = None
+    title: str
