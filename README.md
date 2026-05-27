@@ -85,7 +85,7 @@ All note endpoints require `Authorization: Bearer <token>`. Example:
 curl -X POST http://localhost:8000/api/v1/notes/ \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
-  -d '{"content": "Buy oat milk", "title": "Grocery list"}'
+  -d '{"content": "Buy milk", "title": "Grocery list"}'
 ```
 
 See `/docs` for the complete endpoint reference including list, get, update, and delete.
